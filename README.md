@@ -1,24 +1,21 @@
 # window
 
-A Claude Code skill that branches the current conversation into a fresh agent session (Claude or Codex) in a new Warp window, seeded with a handoff prompt composed from the conversation. Sibling `pane` and `tab` variants do the same with split panes or new tabs. Supports forking the current session (`--fork-session` / `codex fork`) so the new window inherits full history.
+A Claude Code skill that branches the current conversation into a fresh agent session (Claude or Codex) in a new Warp window, seeded with a handoff prompt composed from the conversation. Identical to the sibling [pane](https://github.com/HartreeWorks/skill--pane) skill but opens new Warp windows instead of split panes — better when there are several tasks or each agent needs full width.
+
+## Requires the pane skill
+
+This skill is a thin wrapper: the full instructions and the launch script live in the sibling `pane` skill, so install both:
+
+```bash
+npx skills add HartreeWorks/skill--pane
+npx skills add HartreeWorks/skill--window
+```
+
+Also requires Warp (macOS) with Accessibility permission, and the `claude` and/or `codex` CLI on your `PATH`.
 
 ## Documentation
 
-See [SKILL.md](./SKILL.md) for complete documentation and usage instructions.
-
-## Installation
-
-```bash
-# Run install
-npx skills add HartreeWorks/skill--window
-
-# When asked "Which agents do you want to install to?", select "Claude Code"
-# in addition to the default "Universal" list.
-```
-
-If you get "command not found", [install Node](https://github.com/HartreeWorks/skills/blob/main/how-to-install-node.md) then try again.
-
-Requires Warp (macOS) with Accessibility permission, and the `claude` and/or `codex` CLI on your `PATH`.
+See [SKILL.md](./SKILL.md), plus the full workflow documentation in [pane's SKILL.md](https://github.com/HartreeWorks/skill--pane/blob/main/SKILL.md).
 
 ## About
 
